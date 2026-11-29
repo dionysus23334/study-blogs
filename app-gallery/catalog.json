@@ -1,6 +1,19 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "entries": [
+    {
+      "id": "youplay",
+      "date": "2026-11-29",
+      "name": "YouPlay: AdBlock Video Browser",
+      "name_zh": "YouPlay · 还在播",
+      "publisher": "Simon Zvara",
+      "one_liner_zh": "把短片收起来，锁屏之后，你进来要看的那一条还在播。练习长片是编的，也不会打开任何视频网站。",
+      "one_liner_en": "Put the short clips away, lock the screen, and the long piece you came for keeps playing. The practice feature is invented, and no video site is opened.",
+      "tags": ["Video", "Browser"],
+      "demo": "apps/youplay/",
+      "demo_en": "apps/youplay/en/",
+      "report": "https://cursor.com/canvas/store-a8a30e19-264b-41ce-ab56-87b4bf95def6/cba5af32-4823-461a-a543-28c69ad31283"
+    },
     {
       "id": "oneoneone",
       "date": "2026-11-28",
