@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estimate this ride · Yuxi Guo</title>
+<meta name="description" content="Estimate this ride: a study concept. Name a place in your own words, read a practice fare, and preview calling a cab on paper. It does not hail a real taxi.">
+<meta name="theme-color" content="#e9ecef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f37ff'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='white' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="alternate" hreflang="zh-CN" href="https://dionysus23334.github.io/study-blogs/app-gallery/apps/taba/">
+<link rel="alternate" hreflang="en" href="https://dionysus23334.github.io/study-blogs/app-gallery/apps/taba/en/">
+<link rel="stylesheet" href="../../../../styles.css">
+<link rel="stylesheet" href="../../../gallery.css">
+<link rel="stylesheet" href="../ride.css">
+</head>
+<body id="top" class="notes-page demo-page">
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../../../../">
+      <span class="brand-name">Yuxi Guo</span>
+      <span class="brand-sub">study archive</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../../en/#explorations">Explorations</a>
+      <a href="../../../en/">Gallery</a>
+      <a href="https://github.com/dionysus23334" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language">
+      <span class="lang-current" lang="en">EN</span><span class="lang-sep">/</span><a href="../" lang="zh-CN">ZH</a>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="shell notes-wrap">
+    <p class="eyebrow reveal"><a href="../../../../en/#explorations">Explorations</a> · 04 · <a href="../../../en/">Gallery</a> · 2026-11-30</p>
+    <h1 class="reveal">Estimate this ride</h1>
+    <p class="exhibit-meta reveal">
+      <span>TABA - 韓國搭車</span>
+      <span>Globaleur / MG Innovation Lab, Inc.</span>
+      <span><time datetime="2026-11-30">2026-11-30</time></span>
+    </p>
+    <p class="lead reveal">Name the place in your own words, or tap an invented practice place. After a short pause the paper shows a won figure and a Taiwan-dollar hint, both marked as a practice estimate. Press Call a taxi and the sheet first reads Finding a cab (demo), then opens a driver card: the nickname and the vehicle mark are invented, and there is no photograph. This is a study concept. It does not hail a real taxi, and the figures are practice estimates only.</p>
+
+    <div class="ride" id="ride" data-state="empty">
+      <p class="ride-notice" id="ride-notice">This is a study concept. It does not hail a real taxi, and the figures are practice estimates only.</p>
+      <div class="ride-grid">
+        <section class="phone" aria-labelledby="phone-heading">
+          <div class="phone-bezel">
+            <h2 id="phone-heading" class="phone-kicker"><span class="ear" aria-hidden="true"></span>Paper phone</h2>
+            <div class="screen">
+              <div class="screen-body">
+                <p class="kicker">This ride</p>
+                <p class="screen-status" id="ride-status">No destination yet</p>
+
+                <label class="field-label" for="dest">Destination</label>
+                <div class="field-row">
+                  <input class="dest-input" id="dest" type="text" maxlength="42" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Name the place in your own words" aria-describedby="ride-notice">
+                  <button type="button" class="confirm" id="dest-confirm">Write it</button>
+                </div>
+                <p class="field-hint" id="field-hint" hidden></p>
+
+                <p class="field-label" id="chips-label">Practice places</p>
+                <div class="chips" role="group" aria-labelledby="chips-label">
+                  <button type="button" class="chip" data-place="museum" aria-pressed="false">Practice ride · Riverside Museum</button>
+                  <button type="button" class="chip" data-place="station" aria-pressed="false">Practice ride · Old Station West Exit</button>
+                </div>
+
+                <div class="sheet" id="sheet" hidden>
+                  <figure class="paper-map">
+                    <figcaption class="visually-hidden">A practice route: three dots and a line. Not a map.</figcaption>
+                    <svg class="route" viewBox="0 0 240 36" aria-hidden="true" focusable="false">
+                      <line x1="8" y1="18" x2="232" y2="18" stroke="currentColor" stroke-width="1"></line>
+                      <circle cx="8" cy="18" r="4" fill="currentColor"></circle>
+                      <circle cx="120" cy="18" r="3" fill="currentColor"></circle>
+                      <circle cx="232" cy="18" r="4" fill="currentColor"></circle>
+                    </svg>
+                    <div class="map-labels">
+                      <span>Start</span>
+                      <span>Leg</span>
+                      <span id="map-end">Place</span>
+                    </div>
+                  </figure>
+                  <article class="estimate" aria-labelledby="fare-caption">
+                    <p class="kicker" id="fare-caption">Practice estimate, not a live fare</p>
+                    <p class="estimate-place" id="estimate-place"></p>
+                    <p class="fare"><span class="fare-ccy">KRW</span> <span class="fare-num" id="fare-krw">—</span></p>
+                    <p class="fare-hint"><span class="hint-label">TWD practice hint</span> <span class="hint-ccy">NT$</span> <span id="fare-twd">—</span></p>
+                    <p class="fare-note">Both figures are written on this sheet. Not an official Seoul meter rate, and not an exchange rate.</p>
+                  </article>
+                  <button type="button" class="call" id="call" hidden aria-describedby="ride-notice">Call a taxi</button>
+                </div>
+
+                <p class="finding" id="finding" hidden><span class="finding-marks" aria-hidden="true"><span></span><span></span><span></span></span>Finding a cab (demo)</p>
+
+                <article class="driver" id="driver" hidden aria-labelledby="driver-kicker driver-name">
+                  <p class="kicker" id="driver-kicker">Paper driver</p>
+                  <h3 class="driver-name" id="driver-name">Reed</h3>
+                  <div class="cab" aria-hidden="true">
+                    <span class="cab-roof"></span>
+                    <span class="cab-body"><span class="cab-stripe"></span></span>
+                    <span class="cab-wheel cab-wheel-front"></span>
+                    <span class="cab-wheel cab-wheel-rear"></span>
+                  </div>
+                  <p class="cab-mark" id="cab-mark">Paper mark · Blue stripe 07</p>
+                  <p class="driver-note">No photograph, and not a real plate. This mark is invented.</p>
+                  <button type="button" class="again" id="again">Estimate another ride</button>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="paper board" aria-labelledby="board-heading">
+          <p class="kicker">Note</p>
+          <h2 id="board-heading" class="ride-heading">Three steps on paper</h2>
+          <ol class="beats">
+            <li data-beat="name"><span>01</span>Name the place</li>
+            <li data-beat="fare"><span>02</span>Read the practice estimate</li>
+            <li data-beat="hail"><span>03</span>Preview the hail</li>
+          </ol>
+          <p class="explain" id="explain">This ride is still blank. Name the place in your own words, then press Write it — or tap Riverside Museum or Old Station West Exit. Both places are invented. A practice estimate appears only after the name is set.</p>
+          <p class="status" id="board-status">No destination yet</p>
+          <p class="ride-note">The figures are written on this sheet. A refresh clears the destination.</p>
+        </section>
+      </div>
+      <p class="visually-hidden" id="live-status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+
+    <noscript>
+      <section class="static-desk" aria-label="Description without JavaScript">
+        <p class="section-label">Without JavaScript</p>
+        <h2>Estimate this ride, on paper</h2>
+        <p class="static-note">Naming a place, the pause, and the hail need JavaScript. This is a study concept. It does not hail a real taxi, and the figures are practice estimates only. A refresh returns to no destination.</p>
+        <h3>No destination yet</h3>
+        <p>The paper phone has an empty destination field. The placeholder reads “Name the place in your own words.” Two invented places sit beside it: Practice ride · Riverside Museum, and Practice ride · Old Station West Exit.</p>
+        <h3>First, see what this ride might cost</h3>
+        <p>After Riverside Museum, the paper shows a practice estimate of KRW 12,400 and a TWD practice hint of NT$ 280. Old Station West Exit shows KRW 8,600 and NT$ 190. Both lines are captioned “Practice estimate, not a live fare.” They are not an official Seoul meter rate, and not an exchange rate. A diagram of three dots and a line sits beside the figure. It is not a map. A short line you write yourself receives another pair from a fixed practice sheet on this page, not a route quote.</p>
+        <h3>The driver is on the way (demo)</h3>
+        <p>After Call a taxi, the paper first reads Finding a cab (demo), then opens a driver card. Riverside’s nickname is Reed. West Exit’s is West. The mark reads “Paper mark · Blue stripe.” There is no photograph and no real plate. Estimate another ride returns to no destination.</p>
+      </section>
+    </noscript>
+
+    <aside class="notes-callout reveal">
+      <p class="section-label">About this demo</p>
+      <p>This is a study concept demo for a personal learning archive, not an official TABA, Globaleur, or MG Innovation Lab product, and not affiliated with the Seoul Metropolitan Government. It does not hail a real taxi, process a payment, or use your location. The interface and the copy are original: a paper phone, two invented practice places, a figure captioned as a practice estimate, and a driver card with no photograph. There is no official logo, screenshot, or slogan. Calling a cab only changes the words on this page. A refresh returns to no destination.</p>
+      <p><a href="https://cursor.com/canvas/store-a8a30e19-264b-41ce-ab56-87b4bf95def6/9733b5cb-f424-446f-be5a-724b30af36bc" target="_blank" rel="noopener noreferrer">快增 App 日报 · TABA - 韓國搭車 · 2026-11-30 ↗</a></p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer shell">
+  <div class="footer-left">
+    <span class="brand-name">Yuxi Guo</span>
+    <span class="footer-muted">Estimate this ride · Study demo · 2026</span>
+  </div>
+  <div class="footer-right">
+    <span class="footer-muted">Plain HTML/CSS · No tracking</span>
+    <a href="#top" class="back-top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="../../../../main.js"></script>
+<script src="../ride.js"></script>
+</body>
+</html>
