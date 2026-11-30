@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>先估这一程 · Yuxi Guo</title>
+<meta name="description" content="先估这一程：学习概念演示。用自己的话写下目的地，看一笔练习估算，再在纸面上演示叫车。不会叫到真的车。">
+<meta name="theme-color" content="#e9ecef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f37ff'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='white' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="alternate" hreflang="en" href="https://dionysus23334.github.io/study-blogs/app-gallery/apps/taba/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://dionysus23334.github.io/study-blogs/app-gallery/apps/taba/">
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../gallery.css">
+<link rel="stylesheet" href="ride.css">
+</head>
+<body id="top" class="notes-page demo-page">
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-name">Yuxi Guo</span>
+      <span class="brand-sub">study archive</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../../#explorations">探索</a>
+      <a href="../../">画廊</a>
+      <a href="https://github.com/dionysus23334" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言">
+      <a href="en/" lang="en">EN</a><span class="lang-sep">/</span><span class="lang-current" lang="zh-CN">中文</span>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="shell notes-wrap">
+    <p class="eyebrow reveal"><a href="../../../#explorations">探索</a> · 04 · <a href="../../">画廊</a> · 2026-11-30</p>
+    <h1 class="reveal">先估这一程</h1>
+    <p class="exhibit-meta reveal">
+      <span>TABA - 韓國搭車</span>
+      <span>Globaleur / MG Innovation Lab, Inc.</span>
+      <span><time datetime="2026-11-30">2026-11-30</time></span>
+    </p>
+    <p class="lead reveal">用自己的话写下要去的地方，或点一张编出来的练习地名。停一停，纸面上出现一笔韩元，旁边一行台币提示，两行都写着练习估算。再按「叫车」，纸面先写下「正在找车（演示）」，然后摊开一张司机卡片：绰号和车记都是编的，没有照片。这是学习用的概念演示，不会叫到真的车，数字也只是练习估算。</p>
+
+    <div class="ride" id="ride" data-state="empty">
+      <p class="ride-notice" id="ride-notice">这是学习用的概念演示，不会叫到真的车，数字也只是练习估算。</p>
+      <div class="ride-grid">
+        <section class="phone" aria-labelledby="phone-heading">
+          <div class="phone-bezel">
+            <h2 id="phone-heading" class="phone-kicker"><span class="ear" aria-hidden="true"></span>纸面手机</h2>
+            <div class="screen">
+              <div class="screen-body">
+                <p class="kicker">这一程</p>
+                <p class="screen-status" id="ride-status">还没有目的地</p>
+
+                <label class="field-label" for="dest">目的地</label>
+                <div class="field-row">
+                  <input class="dest-input" id="dest" type="text" maxlength="42" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="用自己的话写下要去的地方" aria-describedby="ride-notice">
+                  <button type="button" class="confirm" id="dest-confirm">写上</button>
+                </div>
+                <p class="field-hint" id="field-hint" hidden></p>
+
+                <p class="field-label" id="chips-label">练习地名</p>
+                <div class="chips" role="group" aria-labelledby="chips-label">
+                  <button type="button" class="chip" data-place="museum" aria-pressed="false">练习行程 · 江边美术馆</button>
+                  <button type="button" class="chip" data-place="station" aria-pressed="false">练习行程 · 旧车站西出口</button>
+                </div>
+
+                <div class="sheet" id="sheet" hidden>
+                  <figure class="paper-map">
+                    <figcaption class="visually-hidden">练习路线，三个圆点和一条线，不是地图。</figcaption>
+                    <svg class="route" viewBox="0 0 240 36" aria-hidden="true" focusable="false">
+                      <line x1="8" y1="18" x2="232" y2="18" stroke="currentColor" stroke-width="1"></line>
+                      <circle cx="8" cy="18" r="4" fill="currentColor"></circle>
+                      <circle cx="120" cy="18" r="3" fill="currentColor"></circle>
+                      <circle cx="232" cy="18" r="4" fill="currentColor"></circle>
+                    </svg>
+                    <div class="map-labels">
+                      <span>练习起点</span>
+                      <span>练习路段</span>
+                      <span id="map-end">目的地</span>
+                    </div>
+                  </figure>
+                  <article class="estimate" aria-labelledby="fare-caption">
+                    <p class="kicker" id="fare-caption">练习估算，不是实时车费</p>
+                    <p class="estimate-place" id="estimate-place"></p>
+                    <p class="fare"><span class="fare-ccy">KRW</span> <span class="fare-num" id="fare-krw">—</span></p>
+                    <p class="fare-hint"><span class="hint-label">台币练习提示</span> <span class="hint-ccy">NT$</span> <span id="fare-twd">—</span></p>
+                    <p class="fare-note">两行数字都写在这张纸上。不是首尔计价器，也不是汇率。</p>
+                  </article>
+                  <button type="button" class="call" id="call" hidden aria-describedby="ride-notice">叫车</button>
+                </div>
+
+                <p class="finding" id="finding" hidden><span class="finding-marks" aria-hidden="true"><span></span><span></span><span></span></span>正在找车（演示）</p>
+
+                <article class="driver" id="driver" hidden aria-labelledby="driver-kicker driver-name">
+                  <p class="kicker" id="driver-kicker">纸上司机</p>
+                  <h3 class="driver-name" id="driver-name">河纸</h3>
+                  <div class="cab" aria-hidden="true">
+                    <span class="cab-roof"></span>
+                    <span class="cab-body"><span class="cab-stripe"></span></span>
+                    <span class="cab-wheel cab-wheel-front"></span>
+                    <span class="cab-wheel cab-wheel-rear"></span>
+                  </div>
+                  <p class="cab-mark" id="cab-mark">纸面车记 · 蓝条 07</p>
+                  <p class="driver-note">没有照片，也没有真实牌照。这行车记是编的。</p>
+                  <button type="button" class="again" id="again">再估一程</button>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="paper board" aria-labelledby="board-heading">
+          <p class="kicker">说明</p>
+          <h2 id="board-heading" class="ride-heading">纸上的三步</h2>
+          <ol class="beats">
+            <li data-beat="name"><span>01</span>写下目的地</li>
+            <li data-beat="fare"><span>02</span>先看练习估算</li>
+            <li data-beat="hail"><span>03</span>演示叫车</li>
+          </ol>
+          <p class="explain" id="explain">这一程还是空白。用自己的话写下要去的地方，再按「写上」；也可以点江边美术馆或旧车站西出口。两处都是编的。名字落在纸上之后，才出现练习估算。</p>
+          <p class="status" id="board-status">还没有目的地</p>
+          <p class="ride-note">数字写在这张纸上。刷新之后，目的地会空下来。</p>
+        </section>
+      </div>
+      <p class="visually-hidden" id="live-status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+
+    <noscript>
+      <section class="static-desk" aria-label="没有脚本时的说明">
+        <p class="section-label">没有脚本时</p>
+        <h2>先估这一程，停在纸上</h2>
+        <p class="static-note">写下目的地、停顿和叫车需要 JavaScript。这是学习用的概念演示，不会叫到真的车，数字也只是练习估算。刷新后回到还没有目的地的样子。</p>
+        <h3>还没有目的地</h3>
+        <p>纸面手机上有一个空着的目的地栏，提示是「用自己的话写下要去的地方」。旁边两张练习地名：练习行程 · 江边美术馆、练习行程 · 旧车站西出口。两处都是编的。</p>
+        <h3>先看这一程大概要多少</h3>
+        <p>点了江边美术馆之后，纸上写出练习估算 KRW 12,400，台币练习提示 NT$ 280。点了旧车站西出口，则是 KRW 8,600 和 NT$ 190。两行都标明「练习估算，不是实时车费」。不是首尔计价器，也不是汇率。旁边有一张只有三个圆点和一条线的练习路线，不是地图。自己写下的短句也会得到纸上固定的一组练习数字，不按路程计算。</p>
+        <h3>司机正在过来（演示）</h3>
+        <p>按「叫车」之后，纸面先写「正在找车（演示）」，再摊开一张司机卡片。江边这一程的绰号是河纸，西出口是西口。车记写着「纸面车记 · 蓝条」，没有照片，也不是真实牌照。「再估一程」回到还没有目的地。</p>
+      </section>
+    </noscript>
+
+    <aside class="notes-callout reveal">
+      <p class="section-label">关于这个演示</p>
+      <p>这是个人学习档案里的概念演示，不是 TABA、Globaleur 或 MG Innovation Lab 的正式产品，也与首尔市政府无关。它不会叫到真的车，不会处理付款，也不会使用你的位置。界面和文案是另写的：一张纸面手机、两处编出来的练习地名、一笔标明为练习估算的数字，和一张没有照片的司机卡片。没有官方标志、截图或口号。叫车只改这一页上的字。刷新之后回到还没有目的地的样子。</p>
+      <p><a href="https://cursor.com/canvas/store-a8a30e19-264b-41ce-ab56-87b4bf95def6/9733b5cb-f424-446f-be5a-724b30af36bc" target="_blank" rel="noopener noreferrer">快增 App 日报 · TABA - 韓國搭車 · 2026-11-30 ↗</a></p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer shell">
+  <div class="footer-left">
+    <span class="brand-name">Yuxi Guo</span>
+    <span class="footer-muted">先估这一程 · 学习演示 · 2026</span>
+  </div>
+  <div class="footer-right">
+    <span class="footer-muted">Plain HTML/CSS · No tracking</span>
+    <a href="#top" class="back-top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="../../../main.js"></script>
+<script src="ride.js"></script>
+</body>
+</html>

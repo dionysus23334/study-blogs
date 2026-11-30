@@ -1,6 +1,19 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "entries": [
+    {
+      "id": "taba",
+      "date": "2026-11-30",
+      "name": "TABA - Get a taxi in Korea",
+      "name_zh": "TABA · 先估这一程",
+      "publisher": "Globaleur / MG Innovation Lab, Inc.",
+      "one_liner_zh": "用自己的话写下目的地，先看一笔练习估算，再演示叫车。数字不是实时车费，也不会叫到真的车。",
+      "one_liner_en": "Name a place in your own words, see a practice fare estimate, then preview calling a cab. The figures are not live fares, and no real taxi is hailed.",
+      "tags": ["Travel", "Transport"],
+      "demo": "apps/taba/",
+      "demo_en": "apps/taba/en/",
+      "report": "https://cursor.com/canvas/store-a8a30e19-264b-41ce-ab56-87b4bf95def6/9733b5cb-f424-446f-be5a-724b30af36bc"
+    },
     {
       "id": "youplay",
       "date": "2026-11-29",
