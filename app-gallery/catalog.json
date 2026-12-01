@@ -1,6 +1,19 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "entries": [
+    {
+      "id": "oliveyoung",
+      "date": "2026-12-01",
+      "name": "OLIVE YOUNG Global / US",
+      "name_zh": "OLIVE YOUNG · 这一单能不能免运",
+      "publisher": "CJ Olive Young Corporation",
+      "one_liner_zh": "把练习商品放进纸袋，看同一单在全球站和美国站的练习免运门槛下够不够。不会下单，数字也只是练习。",
+      "one_liner_en": "Add practice items to a paper bag and see whether the same bag clears the Global or U.S. practice free-shipping line. Nothing is purchased, and the figures are practice only.",
+      "tags": ["Shopping", "Retail"],
+      "demo": "apps/oliveyoung/",
+      "demo_en": "apps/oliveyoung/en/",
+      "report": "https://cursor.com/canvas/store-a8a30e19-264b-41ce-ab56-87b4bf95def6/6ff6546d-7a27-4a24-9404-60be31c0442c"
+    },
     {
       "id": "taba",
       "date": "2026-11-30",
