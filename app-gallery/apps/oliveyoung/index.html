@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>这一单能不能免运 · Yuxi Guo</title>
+<meta name="description" content="这一单能不能免运：学习概念演示。把编出来的练习商品放进纸袋，看同一单在全球站和美国站的练习免运门槛下够不够。不会下单。">
+<meta name="theme-color" content="#e9ecef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f37ff'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='white' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="alternate" hreflang="en" href="https://dionysus23334.github.io/study-blogs/app-gallery/apps/oliveyoung/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://dionysus23334.github.io/study-blogs/app-gallery/apps/oliveyoung/">
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../gallery.css">
+<link rel="stylesheet" href="ship.css">
+</head>
+<body id="top" class="notes-page demo-page">
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../../../">
+      <span class="brand-name">Yuxi Guo</span>
+      <span class="brand-sub">study archive</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../../#explorations">探索</a>
+      <a href="../../">画廊</a>
+      <a href="https://github.com/dionysus23334" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言">
+      <a href="en/" lang="en">EN</a><span class="lang-sep">/</span><span class="lang-current" lang="zh-CN">中文</span>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="shell notes-wrap">
+    <p class="eyebrow reveal"><a href="../../../#explorations">探索</a> · 04 · <a href="../../">画廊</a> · 2026-12-01</p>
+    <h1 class="reveal">这一单能不能免运</h1>
+    <p class="exhibit-meta reveal">
+      <span>OLIVE YOUNG Global / US</span>
+      <span>CJ Olive Young Corporation</span>
+      <span><time datetime="2026-12-01">2026-12-01</time></span>
+    </p>
+    <p class="lead reveal">三件编出来的练习商品，可以放进同一只纸袋。纸上有两条练习门槛：全球站 $60，美国站 $35。换一站，袋子还在，只是换一条线再量一次。不会下单，也不会连到真实商店。门槛来自 2026-05-21 的公开说明，不一定仍有效。</p>
+
+    <div class="ship" id="ship" data-state="empty" data-store="global" data-switched="false">
+      <p class="ship-notice" id="ship-notice">
+        <span class="notice-primary">这是学习用的概念演示，不会下单，也不会连到真实商店。门槛数字只是练习，来自 2026-05-21 的公开说明，不一定仍有效。</span>
+        <span class="notice-alt" lang="en">This is a study concept. It does not place an order or connect to a real store. The thresholds are practice figures from a 21 May 2026 public notice and may be out of date.</span>
+      </p>
+      <div class="ship-grid">
+        <section class="phone" aria-labelledby="phone-heading">
+          <div class="phone-bezel">
+            <h2 id="phone-heading" class="phone-kicker"><span class="ear" aria-hidden="true"></span>纸面手机</h2>
+            <div class="screen">
+              <div class="screen-body">
+                <p class="kicker">这一单</p>
+                <p class="screen-status" id="ship-status">袋子还是空的</p>
+
+                <div class="stores" role="group" aria-label="练习站点">
+                  <button type="button" class="store-tab" id="tab-global" data-store="global" aria-pressed="true">全球站练习</button>
+                  <button type="button" class="store-tab" id="tab-us" data-store="us" aria-pressed="false">美国站练习</button>
+                </div>
+
+                <p class="field-label" id="chips-label">练习商品</p>
+                <div class="chips" role="group" aria-labelledby="chips-label">
+                  <button type="button" class="chip" data-item="mist">
+                    <span class="visually-hidden">放入</span>
+                    <span class="chip-name">练习乳液 · 晨雾</span>
+                    <span class="chip-price">$18</span>
+                  </button>
+                  <button type="button" class="chip" data-item="window">
+                    <span class="visually-hidden">放入</span>
+                    <span class="chip-name">练习防晒 · 窗边</span>
+                    <span class="chip-price">$22</span>
+                  </button>
+                  <button type="button" class="chip" data-item="pencil">
+                    <span class="visually-hidden">放入</span>
+                    <span class="chip-name">练习唇膏 · 铅笔</span>
+                    <span class="chip-price">$28</span>
+                  </button>
+                </div>
+
+                <div class="bag-wrap">
+                  <p class="field-label" id="bag-label">纸袋</p>
+                  <p class="bag-empty" id="bag-empty">纸上还没有一行。</p>
+                  <ul class="bag" id="bag" aria-labelledby="bag-label" hidden></ul>
+                  <p class="bag-hint" id="bag-hint" hidden></p>
+                </div>
+
+                <p class="subtotal"><span class="subtotal-label">练习小计</span> <span class="subtotal-num" id="subtotal">$0</span></p>
+
+                <div class="meter-block">
+                  <p class="kicker" id="meter-kicker">全球站练习门槛</p>
+                  <p class="meter-read" id="meter-read">0 / $60</p>
+                  <div class="meter" id="meter" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" aria-valuetext="袋子还是空的。0 / $60" aria-labelledby="meter-kicker">
+                    <span class="meter-fill" id="meter-fill"></span>
+                  </div>
+                  <p class="meter-note">练习门槛，不是现在的结账规则。来自 2026-05-21 的 CJ Newsroom 公开说明：上线时全球站 $60 起免运，美国站 $35 起免运。不一定仍有效。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="paper board" aria-labelledby="board-heading">
+          <p class="kicker">说明</p>
+          <h2 id="board-heading" class="ship-heading">同一只袋子</h2>
+          <ol class="beats">
+            <li data-beat="add"><span>01</span>放入练习商品</li>
+            <li data-beat="read"><span>02</span>看离门槛还差多少</li>
+            <li data-beat="switch"><span>03</span>换一站再量一次</li>
+          </ol>
+          <p class="explain" id="explain">纸袋还是空的。点晨雾、窗边或铅笔，把一件练习商品放进去。三件都是编的。全球站的练习门槛是 $60，美国站是 $35。</p>
+          <p class="board-read" id="board-read">全球站练习 · 0 / $60</p>
+          <p class="status" id="board-status">袋子还是空的</p>
+          <p class="ship-note">门槛写在这张纸上。刷新之后，袋子会空下来。</p>
+        </section>
+      </div>
+      <p class="visually-hidden" id="live-status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+
+    <noscript>
+      <section class="static-desk" aria-label="没有脚本时的说明">
+        <p class="section-label">没有脚本时</p>
+        <h2>这一单停在纸上</h2>
+        <p class="static-note">放入、拿下和换站需要 JavaScript。这是学习用的概念演示，不会下单，也不会连到真实商店。门槛数字只是练习，来自 2026-05-21 的公开说明，不一定仍有效。刷新后回到空袋子。</p>
+        <h3>袋子还是空的</h3>
+        <p>纸面手机上有两站：全球站练习，美国站练习。纸袋是空的。全球站读作 0 / $60，美国站读作 0 / $35。状态写着「袋子还是空的」。</p>
+        <h3>放进练习商品</h3>
+        <p>三件都是编的。练习乳液 · 晨雾 $18，练习防晒 · 窗边 $22，练习唇膏 · 铅笔 $28。点一下就多一行，每一行都可以拿下。只放窗边时，美国站还差 $13，全球站还差 $38。窗边再加晨雾，小计 $40：美国站已经满了练习门槛，全球站还差 $20。三件一起是 $68，两条练习门槛都满了。满了的句子是「这一单在练习里已经满免运门槛」。</p>
+        <h3>换一站，袋子还在</h3>
+        <p>从全球站换到美国站，练习商品还在纸袋里，只是按另一条线再量一次。页面不会自己换站。没有付款，没有优惠码，也没有地址。门槛来自 2026-05-21 的 CJ Newsroom 公开说明：上线时全球站 $60 起免运，美国站 $35 起免运。不一定仍有效。</p>
+      </section>
+    </noscript>
+
+    <aside class="notes-callout reveal">
+      <p class="section-label">关于这个演示</p>
+      <p>这是个人学习档案里的概念演示，不是 OLIVE YOUNG Global、OLIVE YOUNG US 或 CJ 的正式产品。它演示 2026-12-01 研报里的一件事：全球站和美国站拆开之后，公开说明里的免运门槛并不一样。界面和文案是另写的：一只纸袋、三件编出来的练习商品，和两条标明为练习的门槛。没有官方标志、截图或口号。放入和拿下只改这一页上的字。刷新之后，袋子会空下来。</p>
+      <p><a href="https://cursor.com/canvas/store-a8a30e19-264b-41ce-ab56-87b4bf95def6/6ff6546d-7a27-4a24-9404-60be31c0442c" target="_blank" rel="noopener noreferrer">快增 App 日报 · OLIVE YOUNG Global / US · 2026-12-01</a> <span class="link-sep" aria-hidden="true">·</span> <a href="../../">画廊</a></p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer shell">
+  <div class="footer-left">
+    <span class="brand-name">Yuxi Guo</span>
+    <span class="footer-muted">这一单能不能免运 · 学习演示 · 2026</span>
+  </div>
+  <div class="footer-right">
+    <span class="footer-muted">Plain HTML/CSS · No tracking</span>
+    <a href="#top" class="back-top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="../../../main.js"></script>
+<script src="ship.js"></script>
+</body>
+</html>
