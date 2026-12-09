@@ -15,6 +15,7 @@ A small front door for two course-note sites, one mathematics note, and one algo
 
 - [CSIT5730 · Principles of Cybersecurity](https://dionysus23334.github.io/CSIT-5730-WebCybersecurity/)
 - [CSIT5610 · Computer Networks](https://dionysus23334.github.io/CSIT-5610-ComputerNetworks/)
+- [CSIT5910 · Machine Learning](https://dionysus23334.github.io/study-blogs/machine-learning/) (`machine-learning/`)
 
 The page is a hand-written gallery: two course cards, a mathematics note card, an algorithms card, an **Explorations** section for small projects, a quick index of outlines/glossaries/repos, and a short about section. It shares the same editorial visual language as the notes: dotted paper background, serif headings, blue accent, dark mode.
 
@@ -42,6 +43,7 @@ The page is a hand-written gallery: two course cards, a mathematics note card, a
 - `assets/watch-escapement.webp` — cover image for the Swiss lever escapement card
 - `watch-escapement/` — Swiss lever escapement demo (`index.html` next to local `three.min.js`)
 - `research-automation/` — 投研自动化 log (`index.html`, `en/index.html`, `log.js`, `entries.json`). Styles and the theme toggle stay in the shared `styles.css` and `main.js`; paths are relative so the page works locally and under the `/study-blogs/` base.
+- `machine-learning/` — CSIT5910 Machine Learning sanitized study guide (`index.html`, `en/index.html`, `ml.css`, `ml.js`, `README.md`) reusing `styles.css` and `main.js` plus KaTeX.
 - `app-gallery/` — APP软件画廊 (`index.html`, `en/index.html`, `gallery.js`, `gallery.css`, `catalog.json`, `apps/`). Cards render from `catalog.json`. Demo pages reuse `styles.css` and `main.js`.
 - Deployed from the `gh-pages` branch
 

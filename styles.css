@@ -125,6 +125,7 @@ h1 em { color: var(--acc); font-style: italic; }
 }
 .cover--sec { background: linear-gradient(145deg, var(--cover-1) 0%, #1426c9 46%, var(--cover-2) 100%); }
 .cover--net { background: linear-gradient(145deg, #0f172a 0%, #0b3a4a 52%, #061018 100%); }
+.cover--ml  { background: linear-gradient(145deg, #1e1b4b 0%, #0f4c5c 50%, #091e2c 100%); }
 .cover-no {
   position: absolute; top: 8px; right: 22px;
   font-family: var(--serif); font-size: 132px; line-height: 1; font-weight: 600;
