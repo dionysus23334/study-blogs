@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>知识大纲 · CSIT5910 · Yuxi Guo</title>
+<meta name="description" content="CSIT5910 机器学习知识大纲：全局知识地图、横向对比与核心公式速记。">
+<meta name="theme-color" content="#e9ecef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f37ff'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='white' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="alternate" hreflang="en" href="https://dionysus23334.github.io/study-blogs/machine-learning/en/">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="ml.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+</head>
+<body id="top" class="notes-page">
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../">
+      <span class="brand-name">Yuxi Guo</span>
+      <span class="brand-sub">study archive</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../#notes">Notes</a>
+      <a href="index.html">CSIT5910</a>
+      <a href="outline.html">知识大纲</a>
+      <a href="glossary.html">术语表</a>
+      <a href="https://github.com/dionysus23334/study-blogs" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言">
+      <a href="en/" lang="en">EN</a><span class="lang-sep">/</span><span class="lang-current" lang="zh-CN">中文</span>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="course-shell notes-wrap">
+    <div class="course-layout">
+      <aside class="course-sidebar" aria-label="课程导航">
+        <div class="course-sidebar-group">
+          <p class="course-sidebar-label">CSIT5910 · 机器学习</p>
+          <ul>
+            <li><a href="index.html">课程首页</a></li>
+            <li><a href="outline.html" class="is-current">知识大纲</a></li>
+            <li><a href="glossary.html">术语表</a></li>
+          </ul>
+        </div>
+        <div class="course-sidebar-group">
+          <p class="course-sidebar-label">分章复习资料</p>
+          <ul>
+            <li><a href="ch1.html">第 1 章 · 机器学习基础</a></li>
+            <li><a href="ch2.html">第 2 章 · 泛化与反向传播</a></li>
+            <li><a href="ch3.html">第 3 章 · 卷积、序列与注意力</a></li>
+            <li><a href="ch4.html">第 4 章 · 现代生成式模型</a></li>
+            <li><a href="ch5.html">第 5 章 · 强化学习与深度 RL</a></li>
+          </ul>
+        </div>
+      </aside>
+      <article class="course-main">
+
+        <p class="eyebrow"><a href="index.html">CSIT5910</a> · 知识大纲</p>
+        <h1>CSIT5910 Machine Learning · 知识大纲</h1>
+        <div class="meta-quote">
+          <p><strong>范围</strong>：机器学习基础、深度学习基础与优化、现代视觉/语言架构、生成式模型、强化学习五大模块。</p>
+          <p><strong>用法</strong>：先看 §1 建立全局地图 → 进入分章看符号拆解与例题 → 考前看 §2 横向对比与 §3 公式速记。</p>
+        </div>
+
+        <h2>1. 全局知识地图</h2>
+        <div class="kmap">
+          <div class="kmap-top">机器学习四步范式：收集数据 → 选择模型 → 设定目标函数 → 优化求解</div>
+          <div class="kmap-h">底层三大数学基石</div>
+          <div class="kmap-three">
+            <div class="kmap-card"><span class="kmap-k">P</span><b>概率论</b><p>极大似然 MLE、贝叶斯定理、条件分布与期望</p></div>
+            <div class="kmap-card"><span class="kmap-k">I</span><b>信息论</b><p>熵 $H(p)$、交叉熵 $H(p,q)$、KL / JS 散度</p></div>
+            <div class="kmap-card"><span class="kmap-k">O</span><b>优化论</b><p>解析解 OLS、梯度下降 BGD、动量与 Adam</p></div>
+          </div>
+          <div class="kmap-h">五大核心模块（点击直达分章）</div>
+          <div class="kmap-five">
+            <a class="kmap-tech" href="ch1.html"><b>01 机器学习基础</b><span>OLS · Ridge · Logistic · KL/MLE</span></a>
+            <a class="kmap-tech" href="ch2.html"><b>02 泛化与反传</b><span>Bias-Var · Bagging · Backprop · Adam</span></a>
+            <a class="kmap-tech" href="ch3.html"><b>03 视觉与序列</b><span>CNN · BN/LN · LSTM · Attention · CLIP</span></a>
+            <a class="kmap-tech" href="ch4.html"><b>04 生成式模型</b><span>VAE · GAN · DDPM · EDM · CFM</span></a>
+            <a class="kmap-tech" href="ch5.html"><b>05 强化学习</b><span>VI · Q-Learning · DQN · Actor-Critic</span></a>
+          </div>
+        </div>
+
+        <h2>2. 全课高频横向对比</h2>
+        <h3>2.1 归一化与架构对比</h3>
+        <div class="table-wrap">
+          <table class="ed-table">
+            <thead><tr><th>对比维度</th><th>前者</th><th>后者</th></tr></thead>
+            <tbody>
+              <tr><td><strong>BN vs LN</strong></td><td><strong>BN</strong>：跨 mini-batch 对同一特征归一化；大 batch CNN 效果佳；小 batch/变长序列弱、多占显存</td><td><strong>LN</strong>：单样本跨特征归一化；不依赖 batch size、省显存；RNN / Transformer 标配</td></tr>
+              <tr><td><strong>ViT vs CNN</strong></td><td><strong>ViT</strong>：自注意力全局视野、归纳偏置少、大数据扩展与迁移强；吃算力吃数据</td><td><strong>CNN</strong>：局部连接 + 平移不变归纳偏置、小数据集与算力高效；长距离依赖弱</td></tr>
+              <tr><td><strong>GAN $L_1$ vs $L_2$</strong></td><td><strong>$L_1 = -\log D(G)$</strong>：初期梯度大、学得快但易不稳定；实战用它并控制 $D$ 不过度训练</td><td><strong>$L_2 = \log(1-D(G))$</strong>：最优 $D$ 下对应 JS 散度；初期 $D\approx 0$ 梯度消失极慢</td></tr>
+              <tr><td><strong>DQN vs Actor-Critic</strong></td><td><strong>DQN</strong>：值函数路线，最小化 TD-target 均方误差（<strong>减号</strong>梯度下降），靠 $\theta^-$ 稳靶</td><td><strong>Actor-Critic</strong>：策略梯度路线，按优势 $\hat{A}^\pi$ 加权对数概率（<strong>加号</strong>梯度上升）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.2 四大生成式模型对比</h3>
+        <div class="table-wrap">
+          <table class="ed-table">
+            <thead><tr><th>模型</th><th>核心机制</th><th>训练目标关键点</th></tr></thead>
+            <tbody>
+              <tr><td><strong>VAE</strong></td><td>编码器 $q_\phi(\mathbf{z}\mid\mathbf{x})$ $\to$ 采样 $\to$ 解码器 $p_\theta(\mathbf{x}\mid\mathbf{z})$</td><td>最大化 ELBO = 重建误差项（等价 MSE）$-$ 隐空间 KL 正则项</td></tr>
+              <tr><td><strong>GAN</strong></td><td>生成器 $G$ 与判别器 $D$ 对抗博弈</td><td>实践中 $G$ 最小化非饱和损失 $L_1$，且不将 $D$ 训练到最优</td></tr>
+              <tr><td><strong>DDPM / EDM</strong></td><td>逐步加噪与反向沿 Score $\nabla_{\mathbf{x}_t}\log q(\mathbf{x}_t)$ 去噪</td><td>Classifier Guidance 叠加 $w\nabla\log p_\phi(y\mid\mathbf{x}_t)$；EDM 缩放锁死方差约 1</td></tr>
+              <tr><td><strong>Flow Matching</strong></td><td>直线插值 $\mathbf{x}_t = (1-t)\mathbf{x}_0 + t\mathbf{x}_1$</td><td>速度场 $v_\theta(\mathbf{x}_t,t)$ 回归真实恒定速度 $\mathbf{x}_1 - \mathbf{x}_0$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. 考前核心公式一页速记</h2>
+        <div class="table-wrap">
+          <table class="ed-table">
+            <thead><tr><th>模块</th><th>必背公式</th></tr></thead>
+            <tbody>
+              <tr><td>OLS 解析解</td><td>$\mathbf{w} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}$（$\mathbf{X}$ 首列补 1）</td></tr>
+              <tr><td>Logistic BGD</td><td>$w_j \leftarrow w_j + \frac{\alpha}{N}\sum_{i=1}^N [y_i - \sigma(\mathbf{w}^\top\mathbf{x}_i)] x_{i,j}$</td></tr>
+              <tr><td>信息论桥梁</td><td>$D_{\text{KL}}(p\|q_\theta) = H(p,q_\theta) - H(p)$；$\max \ell(\theta\mid\mathcal{D}) \iff \min H(p,q_\theta) \iff \min D_{\text{KL}}$</td></tr>
+              <tr><td>Backprop</td><td>$\delta_y = \sigma(z_y)-y$；$\delta_i^{(l)} = g'(z_i^{(l)})\sum_k \delta_k^{(l+1)}w_{ik}^{(l+1)}$；$\frac{\partial L}{\partial w_{ij}} = u_i\delta_j$</td></tr>
+              <tr><td>CNN 复杂度</td><td>$W_2 = \frac{W_1-F+2P}{S}+1$；参数 $(F^2 D_1 + 1)K$；乘法 $(F^2 D_1)(W_2 H_2 D_2)$</td></tr>
+              <tr><td>Self-Attention</td><td>$\text{Attention}(Q,K,V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$（逐行 Softmax）</td></tr>
+              <tr><td>Value Iteration</td><td>$V_k(s') = \max_{a'} Q_k(s',a')$；$Q_{k+1}(s,a) = r(s,a) + \gamma\sum_{s'} P(s'\mid s,a)V_k(s')$</td></tr>
+              <tr><td>Q-Learning</td><td>$Q(s,a) \leftarrow Q(s,a) + \alpha\big[r + \gamma\max_{a'} Q(s',a') - Q(s,a)\big]$</td></tr>
+            </tbody>
+          </table>
+        </div>
+    
+        <nav class="chapter-pager" aria-label="章节翻页"><a href="index.html"><span>← 上一页</span>课程首页</a><a href="ch1.html"><span>下一页 →</span>第 1 章 · 机器学习基础</a></nav>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer shell">
+  <div class="footer-left">
+    <span class="brand-name">Yuxi Guo</span>
+    <span class="footer-muted">CSIT5910 · Machine Learning · 2026</span>
+  </div>
+  <div class="footer-right">
+    <span class="footer-muted">Plain HTML/CSS · KaTeX · Sanitized study notes</span>
+    <a href="#top" class="back-top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+</body>
+</html>

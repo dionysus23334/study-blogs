@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 5 章 · 强化学习与深度 RL · CSIT5910 · Yuxi Guo</title>
+<meta name="description" content="第 5 章复习资料：MDP、Value Iteration、Q-Learning 手算、DQN 目标网络与 Actor-Critic 优势更新。">
+<meta name="theme-color" content="#e9ecef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f37ff'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='white' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="alternate" hreflang="en" href="https://dionysus23334.github.io/study-blogs/machine-learning/en/">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="ml.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+</head>
+<body id="top" class="notes-page">
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../">
+      <span class="brand-name">Yuxi Guo</span>
+      <span class="brand-sub">study archive</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../#notes">Notes</a>
+      <a href="index.html">CSIT5910</a>
+      <a href="outline.html">知识大纲</a>
+      <a href="glossary.html">术语表</a>
+      <a href="https://github.com/dionysus23334/study-blogs" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言">
+      <a href="en/" lang="en">EN</a><span class="lang-sep">/</span><span class="lang-current" lang="zh-CN">中文</span>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="course-shell notes-wrap">
+    <div class="course-layout">
+      <aside class="course-sidebar" aria-label="课程导航">
+        <div class="course-sidebar-group">
+          <p class="course-sidebar-label">CSIT5910 · 机器学习</p>
+          <ul>
+            <li><a href="index.html">课程首页</a></li>
+            <li><a href="outline.html">知识大纲</a></li>
+            <li><a href="glossary.html">术语表</a></li>
+          </ul>
+        </div>
+        <div class="course-sidebar-group">
+          <p class="course-sidebar-label">分章复习资料</p>
+          <ul>
+            <li><a href="ch1.html">第 1 章 · 机器学习基础</a></li>
+            <li><a href="ch2.html">第 2 章 · 泛化与反向传播</a></li>
+            <li><a href="ch3.html">第 3 章 · 卷积、序列与注意力</a></li>
+            <li><a href="ch4.html">第 4 章 · 现代生成式模型</a></li>
+            <li><a href="ch5.html" class="is-current">第 5 章 · 强化学习与深度 RL</a></li>
+          </ul>
+        </div>
+      </aside>
+      <article class="course-main">
+
+        <p class="eyebrow"><a href="index.html">CSIT5910</a> · 分章复习资料</p>
+        <h1>第 5 章 · 强化学习与深度强化学习</h1>
+        <div class="meta-quote">
+          <p><strong>建议用时</strong>：第一遍 55 分钟 + 自测 20 分钟</p>
+          <p><strong>本章权重</strong>：Value Iteration 与 Q-Learning 表格手算大题 + DQN / Actor-Critic 公式解释必考。</p>
+        </div>
+
+        <h2>0. 本章主线（先记住这三句）</h2>
+        <ol>
+          <li><strong>已知环境用 Value Iteration，未知环境用 Q-Learning</strong>：前者拿转移概率 $P(s'\mid s,a)$ 算整张表，后者按经验元组 $(s,a,r,s')$ 逐条接力更新。</li>
+          <li><strong>DQN 用神经网络替代表格，靠 $\theta^-$ 钉住靶子</strong>：最小化预测值与 TD-target 的均方误差（减号梯度下降），目标网络 $\theta^-$ 定期同步以防训练发散。</li>
+          <li><strong>Actor-Critic 用优势函数奖勤罚懒</strong>：Critic 估状态价值 $\hat{V}_\phi^\pi(s)$，Actor 按 $\hat{A}^\pi(s,a)$ 的正负调高好动作概率、调低差动作概率（加号梯度上升）。</li>
+        </ol>
+
+        <h2>1. 核心精讲与符号拆解</h2>
+
+        <h3>1.1 Value Iteration 与 Q-Learning</h3>
+        <div class="formula-block">$$V_k(s') = \max_{a'} Q_k(s',a'), \qquad Q_{k+1}(s,a) = r(s,a) + \gamma\sum_{s'} P(s'\mid s,a)V_k(s'), \qquad \pi(s) = \arg\max_a Q(s,a)$$
+        $$Q(s,a) \leftarrow Q(s,a) + \alpha\Big[r + \gamma\max_{a'} Q(s',a') - Q(s,a)\Big]$$</div>
+        <div class="table-wrap">
+          <table class="ed-table">
+            <thead><tr><th>符号</th><th>读法</th><th>大白话含义</th></tr></thead>
+            <tbody>
+              <tr><td>$r(s,a),\; P(s'\mid s,a)$</td><td>期望即时奖励、转移概率</td><td>在 $s$ 做动作 $a$ 的即时期望回报与落到 $s'$ 的概率（<strong>撞墙留在原状态 $s$</strong>）。</td></tr>
+              <tr><td>$\gamma,\; \alpha$</td><td>折扣因子、学习率</td><td>$\gamma\in(0,1)$ 表示未来奖励打折；$\alpha$ 控制 Q-Learning 每次往新目标挪动的步幅。</td></tr>
+              <tr><td>$V(s)$ vs $Q(s,a)$</td><td>状态价值 vs 动作价值</td><td>$Q(s,a)$ 是在 $s$ 做 $a$ 的总估值；$V(s)=\max_a Q(s,a)$ 是 $s$ 下最优动作的估值。</td></tr>
+              <tr><td>$\arg\max_a$</td><td>取最大值对应的动作</td><td>要写的是<strong>动作名</strong>（不是数值）；多个动作并列最高时必须<strong>全部列出</strong>。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>1.2 DQN 与 Actor-Critic</h3>
+        <div class="formula-block">$$\text{DQN: }\quad \theta \leftarrow \theta - \alpha\nabla_\theta\Big(\big[r(s,a)+\gamma\max_{a'}Q(s',a';\theta^-)\big] - Q(s,a;\theta)\Big)^2$$
+        $$\text{Actor-Critic: }\quad \theta \leftarrow \theta + \alpha\nabla_\theta\log\pi_\theta(a\mid s)\hat{A}^\pi(s,a), \qquad \hat{A}^\pi(s,a) = r + \gamma\hat{V}_\phi^\pi(s') - \hat{V}_\phi^\pi(s)$$</div>
+        <ul>
+          <li><strong>DQN（梯度下降，减号）</strong>：$(s,a,r(s,a),s')$ 为一条经验元组；$\theta^-$ 为定期更新一次的目标网络参数；目标是让 $Q(s,a;\theta)$ 逼近 TD-target $r(s,a)+\gamma\max_{a'}Q(s',a';\theta^-)$。</li>
+          <li><strong>Actor-Critic（梯度上升，加号）</strong>：$\hat{V}_\phi^\pi(s)$ 为当前价值网络对状态 $s$ 的价值估计；$\hat{A}^\pi(s,a)$ 为优势函数，直觉上是增大高回报动作概率、降低低回报动作概率。</li>
+        </ul>
+
+        <h2>2. 例题精讲（原创脱敏）</h2>
+        <h3>例 1：一维 3 格走廊的值迭代与 Q-Learning</h3>
+        <p><strong>题</strong>：走廊 <code>[A] — [B] — [G(终点,+10)]</code>，动作右（R）/左（L），主方向概率 $0.8$、反向打滑 $0.2$，撞墙留原地，$\gamma=0.9$。已知 $r(A,R)=r(A,L)=0,\; r(B,R)=8,\; r(B,L)=2,\; r(G,\cdot)=0$。</p>
+        <p><strong>解 (a) 值迭代第 2 轮</strong>：由 $Q_1 = r$ 得 $V_1(A)=0,\; V_1(B)=8,\; V_1(G)=0$。<br>
+        • $Q_2(A,R) = 0 + 0.9(0.8 V_1(B) + 0.2 V_1(A)) = 0.9\times 6.4 = \mathbf{5.76}$<br>
+        • $Q_2(A,L) = 0 + 0.9(0.8 V_1(A) + 0.2 V_1(B)) = 0.9\times 1.6 = \mathbf{1.44}$<br>
+        • $Q_2(B,R) = 8 + 0.9(0.8\times 0 + 0.2\times 0) = \mathbf{8}$，故贪心策略 $\pi_2(A)=R,\; \pi_2(B)=R$。</p>
+        <p><strong>解 (b) Q-Learning（全 0 初始化，$\alpha=0.2, \gamma=0.9$）</strong>：<br>
+        1. 经验 $(B,R,10,G)$：$Q(B,R) \leftarrow 0 + 0.2[10 + 0.9\times 0 - 0] = \mathbf{2.0}$。<br>
+        2. 经验 $(A,R,0,B)$：立刻使用新表 $\max Q(B,\cdot)=2.0 \Rightarrow Q(A,R) \leftarrow 0 + 0.2[0 + 0.9\times 2.0 - 0] = \mathbf{0.36}$。</p>
+
+        <h2>3. 易错点（考场最易丢分）</h2>
+        <div class="table-wrap">
+          <table class="ed-table">
+            <thead><tr><th>错误做法 / 说法</th><th>正确理解</th></tr></thead>
+            <tbody>
+              <tr><td>网格世界撞墙的转移概率直接算成 0</td><td>撞墙会弹回<strong>原状态 $s$</strong>，需乘以 $V_k(s)$</td></tr>
+              <tr><td>贪心策略遇到平局只随便写一个动作</td><td>平局必须<strong>列出全部并列动作</strong>（如 $\{N,S,W,E\}$）</td></tr>
+              <tr><td>Q-Learning 所有元组都用初始全 0 表算 $\max Q(s',a')$</td><td>必须严格按顺序<strong>逐条即时生效</strong>，下一条用刚更新后的表</td></tr>
+              <tr><td>把 DQN 和 Actor-Critic 的加减号记反</td><td>DQN 最小化 MSE 是<strong>减号</strong>；Actor 最大化期望回报是<strong>加号</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. 自测（先做，再展开答案）</h2>
+        <ol>
+          <li>在 Value Iteration 中，终止状态的 $V(s)$ 和 $Q(s,a)$ 等于多少？</li>
+          <li>DQN 更新公式中 $\theta^-$ 是什么？为什么要引入它？</li>
+          <li>Actor-Critic 中优势函数 $\hat{A}^\pi(s,a)$ 大于 0 和小于 0 时，对策略 $\pi_\theta(a\mid s)$ 分别产生什么效果？</li>
+        </ol>
+        <details class="answer-fold">
+          <summary>点击展开自测答案</summary>
+          <div class="answer-fold-body">
+            <ol>
+              <li>均为 0（在终止状态执行任何动作无奖励且无状态转移）。</li>
+              <li>$\theta^-$ 是定期同步一次的目标网络参数，用来暂时固定 TD-target，避免目标随参数同步剧烈移动导致训练震荡发散。</li>
+              <li>$\hat{A}^\pi &gt; 0$ 时增大该动作概率；$\hat{A}^\pi &lt; 0$ 时降低该动作概率。</li>
+            </ol>
+          </div>
+        </details>
+
+        <h2>5. 考前速记卡</h2>
+        <div class="table-wrap">
+          <table class="ed-table">
+            <thead><tr><th>要点</th><th>内容</th></tr></thead>
+            <tbody>
+              <tr><td>Value Iteration</td><td>$V_k(s')=\max_{a'}Q_k(s',a')$；$Q_{k+1}(s,a)=r(s,a)+\gamma\sum P(s'\mid s,a)V_k(s')$</td></tr>
+              <tr><td>Q-Learning</td><td>$Q(s,a)\leftarrow Q(s,a)+\alpha[r+\gamma\max_{a'}Q(s',a')-Q(s,a)]$（逐条即时生效）</td></tr>
+              <tr><td>DQN</td><td>减号梯度下降逼近 TD-target，$\theta^-$ 为定期更新的目标网络</td></tr>
+              <tr><td>Actor-Critic</td><td>加号梯度上升，$\hat{A}^\pi(s,a)=r+\gamma\hat{V}_\phi^\pi(s')-\hat{V}_\phi^\pi(s)$</td></tr>
+            </tbody>
+          </table>
+        </div>
+    
+        <nav class="chapter-pager" aria-label="章节翻页"><a href="ch4.html"><span>← 上一页</span>第 4 章 · 现代生成式模型</a><a href="glossary.html"><span>下一页 →</span>术语表</a></nav>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer shell">
+  <div class="footer-left">
+    <span class="brand-name">Yuxi Guo</span>
+    <span class="footer-muted">CSIT5910 · Machine Learning · 2026</span>
+  </div>
+  <div class="footer-right">
+    <span class="footer-muted">Plain HTML/CSS · KaTeX · Sanitized study notes</span>
+    <a href="#top" class="back-top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 3 章 · 卷积、序列与注意力 · CSIT5910 · Yuxi Guo</title>
+<meta name="description" content="第 3 章复习资料：CNN 卷积与计算量、BN vs LN、LSTM、Self-Attention 手算、BERT、ViT vs CNN、CLIP。">
+<meta name="theme-color" content="#e9ecef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f37ff'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='white' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="alternate" hreflang="en" href="https://dionysus23334.github.io/study-blogs/machine-learning/en/">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="ml.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+</head>
+<body id="top" class="notes-page">
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../">
+      <span class="brand-name">Yuxi Guo</span>
+      <span class="brand-sub">study archive</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../#notes">Notes</a>
+      <a href="index.html">CSIT5910</a>
+      <a href="outline.html">知识大纲</a>
+      <a href="glossary.html">术语表</a>
+      <a href="https://github.com/dionysus23334/study-blogs" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言">
+      <a href="en/" lang="en">EN</a><span class="lang-sep">/</span><span class="lang-current" lang="zh-CN">中文</span>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="course-shell notes-wrap">
+    <div class="course-layout">
+      <aside class="course-sidebar" aria-label="课程导航">
+        <div class="course-sidebar-group">
+          <p class="course-sidebar-label">CSIT5910 · 机器学习</p>
+          <ul>
+            <li><a href="index.html">课程首页</a></li>
+            <li><a href="outline.html">知识大纲</a></li>
+            <li><a href="glossary.html">术语表</a></li>
+          </ul>
+        </div>
+        <div class="course-sidebar-group">
+          <p class="course-sidebar-label">分章复习资料</p>
+          <ul>
+            <li><a href="ch1.html">第 1 章 · 机器学习基础</a></li>
+            <li><a href="ch2.html">第 2 章 · 泛化与反向传播</a></li>
+            <li><a href="ch3.html" class="is-current">第 3 章 · 卷积、序列与注意力</a></li>
+            <li><a href="ch4.html">第 4 章 · 现代生成式模型</a></li>
+            <li><a href="ch5.html">第 5 章 · 强化学习与深度 RL</a></li>
+          </ul>
+        </div>
+      </aside>
+      <article class="course-main">
+
+        <p class="eyebrow"><a href="index.html">CSIT5910</a> · 分章复习资料</p>
+        <h1>第 3 章 · 卷积、序列与注意力机制</h1>
+        <div class="meta-quote">
+          <p><strong>建议用时</strong>：第一遍 65 分钟 + 自测 25 分钟</p>
+          <p><strong>本章权重</strong>：CNN 维度/参数/乘法次数手算 + Self-Attention 手算 + BN/LN、LSTM、ViT/CLIP 简答。</p>
+        </div>
+
+        <h2>0. 本章主线（先记住这三句）</h2>
+        <ol>
+          <li><strong>CNN 靠局部窗口共享权重提特征</strong>：每个卷积核都要穿透所有 $D_1$ 个输入通道，参数量要加 1 个 bias，乘法次数不加 bias。</li>
+          <li><strong>序列模型从“门控循环”演进到“并行自注意力”</strong>：LSTM 用 Sigmoid 门控 + tanh 保持长程梯度；Transformer 用 $QK^\top/\sqrt{d_k}$ 实现随输入变化的动态权重，但需补 Positional Embedding。</li>
+          <li><strong>视觉与多模态走向统一表征</strong>：ViT 用全局注意力换掉 CNN 的局部归纳偏置；CLIP 用对称对比损失对齐图文，支持 Zero-shot 与 Linear Probing。</li>
+        </ol>
+
+        <h2>1. 核心精讲与符号拆解</h2>
+
+        <h3>1.1 CNN 输出尺寸、参数量与浮点乘法次数</h3>
+        <div class="formula-block">$$W_2 = \frac{W_1 - F + 2P}{S} + 1, \quad H_2 = \frac{H_1 - F + 2P}{S} + 1, \quad D_2 = K$$
+        $$\text{Params} = (F \cdot F \cdot D_1 + 1)\cdot K, \qquad \text{Multiplications} = (F \cdot F \cdot D_1) \times (W_2 \cdot H_2 \cdot D_2)$$</div>
+        <p><strong>手算 2D 卷积三步</strong>：卷积核覆盖窗口对应元素相乘求和 $\to$ <strong>加 bias</strong> $\to$ <strong>过 ReLU</strong>（负数置 0）。</p>
+
+        <h3>1.2 Batch Normalization vs Layer Normalization</h3>
+        <p>把一个 mini-batch 想象成全班成绩单（行 = 样本，列 = 特征）：</p>
+        <ul>
+          <li><strong>BN（竖着切，跨样本按特征归一化）</strong>：加速训练、改善梯度流、减少 internal covariate shift；适合大 batch CNN；小 batch 与变长序列（RNN）效果差，且额外占显存存 batch 统计量。</li>
+          <li><strong>LN（横着切，单样本内部跨特征归一化）</strong>：不依赖 batch size、省显存、适合变长序列（RNN / Transformer / 文本）；大 batch CNN 上通常略逊于 BN。</li>
+        </ul>
+
+        <h3>1.3 LSTM 门控公式</h3>
+        <div class="formula-block">$$\mathbf{f}_t, \mathbf{i}_t, \mathbf{o}_t = \sigma(\mathbf{W}_\cdot \mathbf{x}^{(t)} + \mathbf{U}_\cdot \mathbf{h}^{(t-1)} + \mathbf{b}_\cdot)$$
+        $$\mathbf{c}_t = \mathbf{f}_t \otimes \mathbf{c}_{t-1} + \mathbf{i}_t \otimes \tanh(\mathbf{U}\mathbf{x}^{(t)} + \mathbf{W}\mathbf{h}^{(t-1)} + \mathbf{b}), \qquad \mathbf{h}^{(t)} = \mathbf{o}_t \otimes \tanh(\mathbf{c}_t)$$</div>
+        <p>$\otimes$ 是<strong>逐元素相乘</strong>。遗忘门 $\mathbf{f}_t$ 决定保留/遗忘旧状态 $\mathbf{c}_{t-1}$ 的哪些分量及多少；输入门 $\mathbf{i}_t$ 决定写入哪些新信息及多少。门控用 <strong>Sigmoid</strong> 模拟 0/1 开关；记忆 $\mathbf{c}_t$ 与输出 $\mathbf{h}^{(t)}$ 用 <strong>tanh</strong> 以在反向传播时从 $\mathbf{h}^{(t)} \to \mathbf{c}_t \to \mathbf{h}^{(t-1)}$ 传递更强梯度。</p>
+
+        <h3>1.4 Self-Attention、BERT、ViT 与 CLIP</h3>
+        <div class="formula-block">$$\text{Attention}(Q,K,V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$$
+        $$\mathcal{L}_{\text{CLIP}} = -\frac{1}{2}\left(\sum_{i=1}^N \log\frac{\exp(\langle I_i, T_i\rangle)}{\sum_{j=1}^N \exp(\langle I_i, T_j\rangle)} + \sum_{i=1}^N \log\frac{\exp(\langle T_i, I_i\rangle)}{\sum_{j=1}^N \exp(\langle T_i, I_j\rangle)}\right)$$</div>
+        <ul>
+          <li><strong>动态权重（Dynamic Weights）</strong>：即使 $W^Q, W^K, W^V$ 固定不变，改变输入 token 序列时注意力权重矩阵也会随之改变。</li>
+          <li><strong>BERT Positional Embedding</strong>：所有 token 一次性并行输入，无位置编码则模型无法区分词序。</li>
+          <li><strong>ViT vs CNN</strong>：ViT 全局上下文强、归纳偏置少、大数据扩展与抗分布偏移好，但算力显存消耗大且吃数据；CNN 局部归纳偏置强、小数据与计算高效，但长距离依赖弱。</li>
+          <li><strong>CLIP Zero-shot &amp; Linear Probing</strong>：Zero-shot 用提示模板算 $\arg\max_k \cos(I, T_k)$；Linear Probing 用于少量标注数据适配特定任务——<strong>冻结 CLIP 图像编码器</strong>提取特征，仅训练轻量级线性分类器。</li>
+        </ul>
+
+        <h2>2. 例题精讲（原创脱敏）</h2>
+        <h3>例 1：CNN 维度、参数量与乘法次数</h3>
+        <p><strong>题</strong>：输入 $33\times 33\times 64$，$K=128$ 个 $3\times 3$ 核，$S=2, P=1$。求输出形状、参数量与浮点乘法次数。</p>
+        <p><strong>解</strong>：$W_2 = H_2 = (33-3+2)/2 + 1 = 17$，输出 $17\times 17\times 128$；参数量 $(3\times 3\times 64 + 1)\times 128 = 73,856$；乘法次数 $(3\times 3\times 64)\times(17\times 17\times 128) = 21,307,392$。</p>
+
+        <h3>例 2：Self-Attention 手算</h3>
+        <p><strong>题</strong>：$X = \begin{bmatrix}1 & 0 \\ 0 & 1 \\ 1 & 1\end{bmatrix}$，$W^Q=W^K=W^V=I_2$，$d_k=2$。求注意力权重与输出 $Z$。</p>
+        <p><strong>解</strong>：$QK^\top/\sqrt{2} = \begin{bmatrix}0.7071 & 0 & 0.7071 \\ 0 & 0.7071 & 0.7071 \\ 0.7071 & 0.7071 & 1.4142\end{bmatrix}$，逐行 Softmax 得 $A = \begin{bmatrix}0.4011 & 0.1978 & 0.4011 \\ 0.1978 & 0.4011 & 0.4011 \\ 0.2483 & 0.2483 & 0.5035\end{bmatrix}$，输出 $Z = AV = \begin{bmatrix}0.8022 & 0.5989 \\ 0.5989 & 0.8022 \\ 0.7517 & 0.7517\end{bmatrix}$。</p>
+
+        <h2>3. 易错点（考场最易丢分）</h2>
+        <div class="table-wrap">
+          <table class="ed-table">
+            <thead><tr><th>错误做法 / 说法</th><th>正确理解</th></tr></thead>
+            <tbody>
+              <tr><td>CNN 参数量漏乘 $D_1$ 或漏加 1；乘法次数多加了 1</td><td>每个核穿透全通道 $F^2 D_1$；参数量有 bias $(+1)$，乘法次数无 bias</td></tr>
+              <tr><td>Self-Attention 按列做 Softmax 或漏除 $\sqrt{d_k}$</td><td>必须先除 $\sqrt{d_k}$，再<strong>按行</strong>做 Softmax（每行之和为 1）</td></tr>
+              <tr><td>Linear Probing 要微调整个 CLIP 图像编码器</td><td>图像编码器必须<strong>冻结（frozen）</strong>，只训练顶层线性分类器</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. 自测（先做，再展开答案）</h2>
+        <ol>
+          <li>为什么 RNN / Transformer 更倾向用 Layer Norm 而不是 Batch Norm？</li>
+          <li>LSTM 中为什么门控用 Sigmoid 而 $\mathbf{c}_t, \mathbf{h}^{(t)}$ 用 tanh？</li>
+          <li>BERT 的输入为什么必须加上 Positional Embedding？</li>
+          <li>简述 CLIP 做 Zero-shot 分类和 Linear Probing 的区别。</li>
+        </ol>
+        <details class="answer-fold">
+          <summary>点击展开自测答案</summary>
+          <div class="answer-fold-body">
+            <ol>
+              <li>LN 对单个样本独立归一化，不依赖 batch size、天然支持变长序列且不需存储 batch 统计量。</li>
+              <li>Sigmoid 易趋近 0/1 模拟门控开关；tanh 能在反向传播时从 $\mathbf{h}^{(t)}\to\mathbf{c}_t\to\mathbf{h}^{(t-1)}$ 传递更强梯度信号。</li>
+              <li>BERT 一次性并行输入全部 token，本身不含位置信息，加位置编码后同一 token 在不同位置才有不同表示。</li>
+              <li>Zero-shot 不训练，直接计算图像与类别文本提示的余弦相似度取最大；Linear Probing 在有少量标注数据时冻结图像编码器，仅训练轻量线性分类器。</li>
+            </ol>
+          </div>
+        </details>
+
+        <h2>5. 考前速记卡</h2>
+        <div class="table-wrap">
+          <table class="ed-table">
+            <thead><tr><th>要点</th><th>内容</th></tr></thead>
+            <tbody>
+              <tr><td>CNN</td><td>$W_2=(W_1-F+2P)/S+1$；Params $(F^2 D_1+1)K$；Mults $(F^2 D_1)(W_2 H_2 D_2)$</td></tr>
+              <tr><td>BN / LN</td><td>BN 跨 batch 适合大 batch CNN；LN 单样本跨特征适合 RNN / Transformer</td></tr>
+              <tr><td>LSTM</td><td>$\mathbf{f}_t, \mathbf{i}_t$ 用 $\sigma$（开关）；$\mathbf{c}_t, \mathbf{h}^{(t)}$ 用 $\tanh$（强梯度）</td></tr>
+              <tr><td>Attention</td><td>$\text{softmax}(QK^\top/\sqrt{d_k})V$，逐行 Softmax，体现 Dynamic Weights</td></tr>
+              <tr><td>CLIP</td><td>对称 InfoNCE；Zero-shot $\arg\max_k\cos(I,T_k)$；Linear Probing 冻结编码器 + 线性层</td></tr>
+            </tbody>
+          </table>
+        </div>
+    
+        <nav class="chapter-pager" aria-label="章节翻页"><a href="ch2.html"><span>← 上一页</span>第 2 章 · 泛化与反向传播</a><a href="ch4.html"><span>下一页 →</span>第 4 章 · 现代生成式模型</a></nav>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer shell">
+  <div class="footer-left">
+    <span class="brand-name">Yuxi Guo</span>
+    <span class="footer-muted">CSIT5910 · Machine Learning · 2026</span>
+  </div>
+  <div class="footer-right">
+    <span class="footer-muted">Plain HTML/CSS · KaTeX · Sanitized study notes</span>
+    <a href="#top" class="back-top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+</body>
+</html>

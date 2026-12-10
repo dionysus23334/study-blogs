@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 2 章 · 泛化理论与反向传播 · CSIT5910 · Yuxi Guo</title>
+<meta name="description" content="第 2 章复习资料：期望泛化误差、Bias-Variance 分解、Bagging 证明、BCE、FNN 反向传播、Dropout 与 Adam。">
+<meta name="theme-color" content="#e9ecef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f37ff'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='white' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="alternate" hreflang="en" href="https://dionysus23334.github.io/study-blogs/machine-learning/en/">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="ml.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+</head>
+<body id="top" class="notes-page">
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../">
+      <span class="brand-name">Yuxi Guo</span>
+      <span class="brand-sub">study archive</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../#notes">Notes</a>
+      <a href="index.html">CSIT5910</a>
+      <a href="outline.html">知识大纲</a>
+      <a href="glossary.html">术语表</a>
+      <a href="https://github.com/dionysus23334/study-blogs" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言">
+      <a href="en/" lang="en">EN</a><span class="lang-sep">/</span><span class="lang-current" lang="zh-CN">中文</span>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="course-shell notes-wrap">
+    <div class="course-layout">
+      <aside class="course-sidebar" aria-label="课程导航">
+        <div class="course-sidebar-group">
+          <p class="course-sidebar-label">CSIT5910 · 机器学习</p>
+          <ul>
+            <li><a href="index.html">课程首页</a></li>
+            <li><a href="outline.html">知识大纲</a></li>
+            <li><a href="glossary.html">术语表</a></li>
+          </ul>
+        </div>
+        <div class="course-sidebar-group">
+          <p class="course-sidebar-label">分章复习资料</p>
+          <ul>
+            <li><a href="ch1.html">第 1 章 · 机器学习基础</a></li>
+            <li><a href="ch2.html" class="is-current">第 2 章 · 泛化与反向传播</a></li>
+            <li><a href="ch3.html">第 3 章 · 卷积、序列与注意力</a></li>
+            <li><a href="ch4.html">第 4 章 · 现代生成式模型</a></li>
+            <li><a href="ch5.html">第 5 章 · 强化学习与深度 RL</a></li>
+          </ul>
+        </div>
+      </aside>
+      <article class="course-main">
+
+        <p class="eyebrow"><a href="index.html">CSIT5910</a> · 分章复习资料</p>
+        <h1>第 2 章 · 泛化理论、反向传播与优化</h1>
+        <div class="meta-quote">
+          <p><strong>建议用时</strong>：第一遍 60 分钟 + 自测 25 分钟</p>
+          <p><strong>本章权重</strong>：反向传播手算压轴大题 + Bias-Variance / Dropout / Adam 高频简答题。</p>
+        </div>
+
+        <h2>0. 本章主线（先记住这三句）</h2>
+        <ol>
+          <li><strong>泛化误差 = 瞄歪了（Bias）+ 手抖了（Variance）</strong>：Bagging 用有放回抽样造 $K$ 套数据求平均，把“手抖”缩小至接近 $1/K$。</li>
+          <li><strong>反向传播就是把链式法则模块化成“传锅系数 $\delta$”</strong>：输出层 $\delta_y = \sigma(z_y)-y$，逐层往左传，边权梯度永远等于“起点输出 $\times$ 终点 $\delta$”。</li>
+          <li><strong>现代深度学习训练靠三板斧</strong>：隐藏层避开饱和 Sigmoid、训练用 Dropout 打破共适应、优化用 Adam 兼顾动量与自适应步长。</li>
+        </ol>
+
+        <h2>1. 核心精讲与符号拆解</h2>
+
+        <h3>1.1 期望泛化误差、Bias-Variance 与 Bagging</h3>
+        <div class="formula-block">$$E_{(\mathbf{x},y)}\big[(y - E_S(h_S(\mathbf{x})))^2\big] + E_{\mathbf{x}}E_S\big[(E_S(h_S(\mathbf{x})) - h_S(\mathbf{x}))^2\big]$$</div>
+        <div class="table-wrap">
+          <table class="ed-table">
+            <thead><tr><th>符号</th><th>读法</th><th>大白话含义</th></tr></thead>
+            <tbody>
+              <tr><td>$h_S(\mathbf{x})$</td><td>在 $S$ 上训出的预测</td><td>未来训练集 $S$ 是随机的，因此学出的模型和泛化误差也是随机的；对其取期望即<strong>期望泛化误差</strong>。</td></tr>
+              <tr><td>$E_S(h_S(\mathbf{x}))$</td><td>跨训练集平均预测</td><td>无数平行宇宙各抽一份训练集练模型，对同一输入 $\mathbf{x}$ 的平均预测。</td></tr>
+              <tr><td>$E_{\mathbf{x}}E_S[\cdot]$</td><td>双层期望（从里往外）</td><td>先固定 $\mathbf{x}$ 算换训练集带来的波动（Variance），再对所有 $\mathbf{x}$ 取平均。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Bagging 方差缩减证明主线</strong>：令 $e_k(\mathbf{x}) = E_{S_k}[h_k(\mathbf{x})] - h_k(\mathbf{x})$，有 $E_{S_k}[e_k]=0$ 且不同 $e_j, e_k$ 相互独立。平均模型 $\bar{h}=\frac{1}{K}\sum h_k$ 的方差为 $\frac{1}{K^2}E_{\mathbf{x}}[\sum E[e_k^2] + \sum_{j\neq k}E[e_j]E[e_k]] = \frac{1}{K^2}\cdot K\sigma^2 = \frac{1}{K}\sigma^2$。现实中用 <strong>Bootstrap（有放回随机抽样）</strong>构造 $K$ 份训练集，因样本有重叠不严格独立，实际缩减倍数略小于 $K$。</p>
+
+        <h3>1.2 二元交叉熵（BCE）与 FNN 反向传播</h3>
+        <div class="formula-block">$$L(\theta) = E[-\log P_\theta(y\mid\mathbf{x})] = -E\big[y\log\sigma(z) + (1-y)\log(1-\sigma(z))\big]$$
+        $$\delta_y = \sigma(z_y) - y, \qquad \delta_i^{(l)} = g'(z_i^{(l)})\sum_k \delta_k^{(l+1)}w_{ik}^{(l+1)}, \qquad \frac{\partial L}{\partial w_{ij}^{(l)}} = u_i^{(l-1)}\delta_j^{(l)}$$</div>
+        <ul>
+          <li><strong>BCE 开关技巧</strong>：$y=1$ 时后项归零剩 $-\log\sigma(z)$；$y=0$ 时前项归零剩 $-\log(1-\sigma(z))$，统一表示 $-\log P_\theta(y\mid\mathbf{x})$。在 $N$ 个训练样本上最小化它即最大化对数似然（NLL）。</li>
+          <li><strong>反向传播核心求导</strong>：$\tanh'(z) = 1 - \tanh^2(z) = 1 - u^2$；梯度为正说明增大参数会让 Loss 变大，故应<strong>减小</strong>参数，反之<strong>增大</strong>。</li>
+        </ul>
+
+        <h3>1.3 Sigmoid 陷阱、Dropout 与 Adam</h3>
+        <ul>
+          <li><strong>Sigmoid 隐藏层 vs 输出层</strong>：隐藏层中 $|z|$ 大时 Sigmoid 饱和、导数 $\sigma'(z)\approx 0$，多层连乘引起<strong>梯度消失</strong>；二分类输出层配合 BCE 时 $\sigma'(z)$ 被约掉，梯度为 $\sigma(z)-y$，仅在预测正确时接近 $0$，恰如所愿。</li>
+          <li><strong>Dropout</strong>：为神经元配二元掩码（binary mask），每个 mini-batch 随机采样 0/1，仅更新掩码为 1 的单元参数；通过防止参数间<strong>复杂共适应（complex co-adaptation）</strong>来抑制过拟合。</li>
+          <li><strong>Adam 三大思想</strong>：① 动量（Momentum）加速学习；② 自适应学习率放慢历史变化剧烈参数的更新；③ 矩估计的偏差校正（Bias Correction）。</li>
+        </ul>
+
+        <h2>2. 例题精讲（原创脱敏）</h2>
+        <h3>例 1：单隐藏层 FNN 前向与反向传播手算</h3>
+        <p><strong>题</strong>：无偏置网络，输入 $(x_1, x_2)=(1, -1)$，标签 $y=1$。隐藏层 2 个 $\tanh$ 单元，权重 $W^{(1)} = \begin{bmatrix}1 & 0 \\ 0 & -1\end{bmatrix}$（$w_{ij}^{(1)}$ 从 $x_i$ 连向 $h_j$），输出层 $W^{(2)} = \begin{bmatrix}1 \\ 1\end{bmatrix}$。已知 $\tanh(1)\approx 0.7616,\; \sigma(1.5232)\approx 0.8210$。求各层输出、误差 $\delta$、梯度 $\frac{\partial L}{\partial w_{11}^{(1)}}$ 与 $\frac{\partial L}{\partial w_{22}^{(1)}}$ 及调参方向。</p>
+        <p><strong>解</strong>：</p>
+        <ol>
+          <li><strong>前向</strong>：$z_1 = 1\cdot 1 + (-1)\cdot 0 = 1 \Rightarrow u_1 = 0.7616$；$z_2 = 1\cdot 0 + (-1)(-1) = 1 \Rightarrow u_2 = 0.7616$；$z_y = u_1 + u_2 = 1.5232 \Rightarrow p(y=1\mid\mathbf{x}) = 0.8210$。</li>
+          <li><strong>反传</strong>：$\delta_y = \sigma(z_y) - y = 0.8210 - 1 = -0.1790$；$\tanh'(1) = 1 - 0.7616^2 \approx 0.4200$，故 $\delta_1 = \delta_2 = 0.4200\times(-0.1790\times 1) \approx -0.0752$。</li>
+          <li><strong>权重梯度</strong>：$\frac{\partial L}{\partial w_{11}^{(1)}} = x_1\delta_1 = -0.0752 &lt; 0$（应<strong>增大</strong>）；$\frac{\partial L}{\partial w_{22}^{(1)}} = x_2\delta_2 = (-1)(-0.0752) = +0.0752 &gt; 0$（应<strong>减小</strong>）。</li>
+        </ol>
+
+        <h2>3. 易错点（考场最易丢分）</h2>
+        <div class="table-wrap">
+          <table class="ed-table">
+            <thead><tr><th>错误做法 / 说法</th><th>正确理解</th></tr></thead>
+            <tbody>
+              <tr><td>输出层误差写成 $y - \sigma(z_y)$</td><td>$L = -\log P$ 求导是 $\sigma(z_y) - y$，符号写反全盘皆反</td></tr>
+              <tr><td>反向传播看反权重矩阵行列</td><td>前向按列加权、反向按行加权，拿不准直接对照网络连线图</td></tr>
+              <tr><td>Bagging 能把方差严格缩小 $K$ 倍</td><td>Bootstrap 有放回抽样使各训练集有重叠、不严格独立，实际缩减小于 $K$ 倍</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. 自测（先做，再展开答案）</h2>
+        <ol>
+          <li>为什么我们要关心“期望泛化误差”，而不只是某一次训练集上的泛化误差？</li>
+          <li>写出 $\tanh(z)$ 的导数，以及二分类 Sigmoid 输出层配交叉熵时的 $\delta_y$。</li>
+          <li>为什么 Sigmoid 适合二分类输出层却不适合深层网络的隐藏层？</li>
+          <li>列出 Adam 优化器的三个核心思想。</li>
+        </ol>
+        <details class="answer-fold">
+          <summary>点击展开自测答案</summary>
+          <div class="answer-fold-body">
+            <ol>
+              <li>未来待收集的训练集 $S$ 是随机的，导致泛化误差本身也是随机变量；我们希望算法在未来各种场景下<strong>平均表现</strong>都好。</li>
+              <li>$\tanh'(z) = 1 - \tanh^2(z)$；$\delta_y = \sigma(z_y) - y$。</li>
+              <li>隐藏层易饱和导致导数极小、多层连乘梯度消失；输出层配 BCE 时梯度为 $\sigma(z)-y$，仅在预测正确时接近 0，无需大幅调整。</li>
+              <li>① Momentum 加速；② 自适应学习率放慢变化剧烈参数的步长；③ 矩估计的偏差校正（Bias Correction）。</li>
+            </ol>
+          </div>
+        </details>
+
+        <h2>5. 考前速记卡</h2>
+        <div class="table-wrap">
+          <table class="ed-table">
+            <thead><tr><th>要点</th><th>内容</th></tr></thead>
+            <tbody>
+              <tr><td>Bias / Variance</td><td>Bias = 错误假设；Variance = 训练集随机性引起的预测波动</td></tr>
+              <tr><td>Bagging</td><td>Bootstrap 有放回抽样造 $K$ 份数据求平均，$\text{Var}(\bar{h}) \approx \frac{1}{K}\sigma^2$（实际略小）</td></tr>
+              <tr><td>Backprop 三式</td><td>$\delta_y=\sigma(z_y)-y$；$\delta_i = g'(z_i)\sum \delta_k w_{ik}$；$\partial L/\partial w_{ij} = u_i \delta_j$</td></tr>
+              <tr><td>Dropout</td><td>minibatch 随机二元掩码，防 complex co-adaptation，抑过拟合</td></tr>
+              <tr><td>Adam</td><td>Momentum + Adaptive LR + Bias Correction</td></tr>
+            </tbody>
+          </table>
+        </div>
+    
+        <nav class="chapter-pager" aria-label="章节翻页"><a href="ch1.html"><span>← 上一页</span>第 1 章 · 机器学习基础</a><a href="ch3.html"><span>下一页 →</span>第 3 章 · 卷积、序列与注意力</a></nav>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer shell">
+  <div class="footer-left">
+    <span class="brand-name">Yuxi Guo</span>
+    <span class="footer-muted">CSIT5910 · Machine Learning · 2026</span>
+  </div>
+  <div class="footer-right">
+    <span class="footer-muted">Plain HTML/CSS · KaTeX · Sanitized study notes</span>
+    <a href="#top" class="back-top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+</body>
+</html>

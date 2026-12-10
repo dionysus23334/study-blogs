@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>术语表 · CSIT5910 · Yuxi Guo</title>
+<meta name="description" content="CSIT5910 机器学习术语表：25 条核心缩写全称、中文含义与首次出现章节。">
+<meta name="theme-color" content="#e9ecef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f37ff'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='white' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="alternate" hreflang="en" href="https://dionysus23334.github.io/study-blogs/machine-learning/en/">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="ml.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+</head>
+<body id="top" class="notes-page">
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../">
+      <span class="brand-name">Yuxi Guo</span>
+      <span class="brand-sub">study archive</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../#notes">Notes</a>
+      <a href="index.html">CSIT5910</a>
+      <a href="outline.html">知识大纲</a>
+      <a href="glossary.html">术语表</a>
+      <a href="https://github.com/dionysus23334/study-blogs" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div class="lang-switch" aria-label="语言">
+      <a href="en/" lang="en">EN</a><span class="lang-sep">/</span><span class="lang-current" lang="zh-CN">中文</span>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色">
+      <span class="theme-icon" aria-hidden="true">☾</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="course-shell notes-wrap">
+    <div class="course-layout">
+      <aside class="course-sidebar" aria-label="课程导航">
+        <div class="course-sidebar-group">
+          <p class="course-sidebar-label">CSIT5910 · 机器学习</p>
+          <ul>
+            <li><a href="index.html">课程首页</a></li>
+            <li><a href="outline.html">知识大纲</a></li>
+            <li><a href="glossary.html" class="is-current">术语表</a></li>
+          </ul>
+        </div>
+        <div class="course-sidebar-group">
+          <p class="course-sidebar-label">分章复习资料</p>
+          <ul>
+            <li><a href="ch1.html">第 1 章 · 机器学习基础</a></li>
+            <li><a href="ch2.html">第 2 章 · 泛化与反向传播</a></li>
+            <li><a href="ch3.html">第 3 章 · 卷积、序列与注意力</a></li>
+            <li><a href="ch4.html">第 4 章 · 现代生成式模型</a></li>
+            <li><a href="ch5.html">第 5 章 · 强化学习与深度 RL</a></li>
+          </ul>
+        </div>
+      </aside>
+      <article class="course-main">
+
+        <p class="eyebrow"><a href="index.html">CSIT5910</a> · 术语表</p>
+        <h1>术语表 · 缩写与专有名词</h1>
+        <div class="meta-quote">
+          <p>按字母顺序整理全课高频缩写与术语，支持实时搜索；点击右侧章节链接可直接跳转至对应精讲。</p>
+        </div>
+
+        <input id="glossary-search" class="glossary-search" type="search" placeholder="搜索缩写、英文全称或中文含义…" aria-label="搜索术语">
+        <p id="glossary-count" class="section-label" style="margin-bottom:12px;"></p>
+
+        <div class="table-wrap">
+          <table class="ed-table" id="glossary-table">
+            <thead><tr><th>缩写</th><th>全称</th><th>含义</th><th>首次出现</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Adam</strong></td><td>Adaptive Moment Estimation</td><td>结合动量、自适应学习率与偏差校正的优化器</td><td><a href="ch2.html">第 2 章 · 1.3</a></td></tr>
+              <tr><td><strong>BCE</strong></td><td>Binary Cross-Entropy</td><td>二元交叉熵损失，二分类中的负对数似然</td><td><a href="ch2.html">第 2 章 · 1.2</a></td></tr>
+              <tr><td><strong>BERT</strong></td><td>Bidirectional Encoder Representations from Transformers</td><td>双向并行编码的 Transformer 语言模型，需位置编码</td><td><a href="ch3.html">第 3 章 · 1.4</a></td></tr>
+              <tr><td><strong>BGD</strong></td><td>Batch Gradient Descent</td><td>使用全部训练样本平均梯度更新参数的批量梯度下降</td><td><a href="ch1.html">第 1 章 · 1.3</a></td></tr>
+              <tr><td><strong>BN</strong></td><td>Batch Normalization</td><td>跨 mini-batch 对同一特征归一化，适合大 batch CNN</td><td><a href="ch3.html">第 3 章 · 1.2</a></td></tr>
+              <tr><td><strong>CFM</strong></td><td>Conditional Flow Matching</td><td>沿线性插值路径回归恒定速度场 $\mathbf{x}_1-\mathbf{x}_0$ 的生成框架</td><td><a href="ch4.html">第 4 章 · 1.5</a></td></tr>
+              <tr><td><strong>CLIP</strong></td><td>Contrastive Language-Image Pre-training</td><td>对称图文对比学习预训练模型，支持 Zero-shot 与线性探测</td><td><a href="ch3.html">第 3 章 · 1.4</a></td></tr>
+              <tr><td><strong>CNN</strong></td><td>Convolutional Neural Network</td><td>利用局部卷积与权值共享提取空间特征的神经网络</td><td><a href="ch3.html">第 3 章 · 1.1</a></td></tr>
+              <tr><td><strong>DDPM</strong></td><td>Denoising Diffusion Probabilistic Model</td><td>通过逐步加噪与反向去噪生成数据的扩散模型</td><td><a href="ch4.html">第 4 章 · 1.3</a></td></tr>
+              <tr><td><strong>DQN</strong></td><td>Deep Q-Network</td><td>用深度神经网络近似 Q 函数并引入目标网络 $\theta^-$ 的强化学习方法</td><td><a href="ch5.html">第 5 章 · 1.2</a></td></tr>
+              <tr><td><strong>EDM</strong></td><td>Elucidating the Design Space of Diffusion Models</td><td>通过 $c_{\text{skip}}, c_{\text{out}}$ 预处理缩放保持去噪网络单位目标方差的框架</td><td><a href="ch4.html">第 4 章 · 1.4</a></td></tr>
+              <tr><td><strong>ELBO</strong></td><td>Evidence Lower Bound</td><td>VAE 的优化目标：重建误差项减去隐空间 KL 散度项</td><td><a href="ch4.html">第 4 章 · 1.1</a></td></tr>
+              <tr><td><strong>FNN</strong></td><td>Feedforward Neural Network</td><td>前馈神经网络，数据单向前向传播、误差反向传播</td><td><a href="ch2.html">第 2 章 · 1.2</a></td></tr>
+              <tr><td><strong>GAN</strong></td><td>Generative Adversarial Network</td><td>生成器与判别器对抗博弈的生成式模型</td><td><a href="ch4.html">第 4 章 · 1.2</a></td></tr>
+              <tr><td><strong>JSD</strong></td><td>Jensen-Shannon Divergence</td><td>对称分布散度；GAN 原始损失 $L_2$ 在最优判别器下近似 JSD</td><td><a href="ch4.html">第 4 章 · 1.2</a></td></tr>
+              <tr><td><strong>KL</strong></td><td>Kullback-Leibler Divergence</td><td>相对熵 $D_{\text{KL}}(p\|q)=H(p,q)-H(p)\ge 0$</td><td><a href="ch1.html">第 1 章 · 1.4</a></td></tr>
+              <tr><td><strong>LN</strong></td><td>Layer Normalization</td><td>单样本内部跨特征归一化，RNN / Transformer 标配</td><td><a href="ch3.html">第 3 章 · 1.2</a></td></tr>
+              <tr><td><strong>LSTM</strong></td><td>Long Short-Term Memory</td><td>用遗忘门/输入门/输出门与细胞状态缓解长程梯度消失的循环网络</td><td><a href="ch3.html">第 3 章 · 1.3</a></td></tr>
+              <tr><td><strong>MDP</strong></td><td>Markov Decision Process</td><td>强化学习数学框架：状态、动作、转移概率、奖励与折扣因子</td><td><a href="ch5.html">第 5 章 · 1.1</a></td></tr>
+              <tr><td><strong>MLE</strong></td><td>Maximum Likelihood Estimation</td><td>极大似然估计，等价于最小化交叉熵与 KL 散度</td><td><a href="ch1.html">第 1 章 · 1.4</a></td></tr>
+              <tr><td><strong>NLL</strong></td><td>Negative Log-Likelihood</td><td>负对数似然，样本上的交叉熵损失</td><td><a href="ch2.html">第 2 章 · 1.2</a></td></tr>
+              <tr><td><strong>OLS</strong></td><td>Ordinary Least Squares</td><td>普通最小二乘法，线性回归闭式解 $\mathbf{w}=(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}$</td><td><a href="ch1.html">第 1 章 · 1.1</a></td></tr>
+              <tr><td><strong>TD-target</strong></td><td>Temporal-Difference Target</td><td>时序差分目标 $r + \gamma\max_{a'}Q(s',a')$，Q-Learning 与 DQN 的逼近目标</td><td><a href="ch5.html">第 5 章 · 1.1</a></td></tr>
+              <tr><td><strong>VAE</strong></td><td>Variational Autoencoder</td><td>将输入编码为隐空间概率分布再采样解码重建的生成模型</td><td><a href="ch4.html">第 4 章 · 1.1</a></td></tr>
+              <tr><td><strong>ViT</strong></td><td>Vision Transformer</td><td>将图像分块视作 token 序列做自注意力的视觉架构</td><td><a href="ch3.html">第 3 章 · 1.4</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+    
+        <nav class="chapter-pager" aria-label="章节翻页"><a href="ch5.html"><span>← 上一页</span>第 5 章 · 强化学习与深度 RL</a><span></span></nav>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer shell">
+  <div class="footer-left">
+    <span class="brand-name">Yuxi Guo</span>
+    <span class="footer-muted">CSIT5910 · Machine Learning · 2026</span>
+  </div>
+  <div class="footer-right">
+    <span class="footer-muted">Plain HTML/CSS · KaTeX · Sanitized study notes</span>
+    <a href="#top" class="back-top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script src="ml.js"></script>
+</body>
+</html>
