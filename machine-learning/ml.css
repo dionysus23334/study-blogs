@@ -96,8 +96,8 @@
 
 .course-main h2 {
   margin: 42px 0 16px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
+  padding-bottom: 0;
+  border-bottom: 0;
   font-family: var(--serif);
   font-weight: 600;
   font-size: clamp(20px, 2.5vw, 25px);
@@ -150,13 +150,13 @@
   color: var(--ink);
 }
 
-/* Metadata Quote Bar (like CSIT5730 chapter header) */
+/* Metadata Quote Bar (matches CSIT5730 transparent blockquote) */
 .meta-quote {
-  margin: 16px 0 26px;
-  padding: 14px 18px;
-  border-left: 3px solid var(--acc);
-  background: var(--panel);
-  border-radius: 0 10px 10px 0;
+  margin: 18px 0 26px;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid var(--acc);
+  background: transparent;
+  border-radius: 0;
   font-size: 14px;
   color: var(--mut);
   line-height: 1.75;
@@ -215,50 +215,58 @@
   overflow-x: auto;
 }
 
-/* Editorial Tables — open, borderless, directly on dotted canvas */
+/* Editorial Tables — thin rules, no box (matches CSIT5730 extra.css) */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
-  margin: 16px 0 26px;
+  margin: 14px 0 24px;
 }
 
+.course-main table,
 table.ed-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14.5px;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
+  font-size: 14px;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
+.course-main table th,
+.course-main table td,
 table.ed-table th,
 table.ed-table td {
   text-align: left;
-  padding: 13px 16px 13px 0;
+  padding: 11px 14px 11px 0;
+  border-top: 0;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
-  line-height: 1.72;
-  background: transparent;
+  line-height: 1.7;
+  background: transparent !important;
 }
 
+.course-main table th:last-child,
+.course-main table td:last-child,
 table.ed-table th:last-child,
 table.ed-table td:last-child {
   padding-right: 0;
 }
 
+.course-main table th,
 table.ed-table th {
   font-family: var(--sans);
-  font-size: 13px;
-  letter-spacing: .02em;
+  font-size: 12.5px;
+  letter-spacing: .04em;
   text-transform: none;
   color: var(--mut);
-  background: transparent;
   font-weight: 500;
-  padding-top: 8px;
-  padding-bottom: 12px;
+  padding-top: 10px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
 }
 
+.course-main table tr:last-child td,
 table.ed-table tr:last-child td {
   border-bottom: 1px solid var(--line);
 }
