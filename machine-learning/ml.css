@@ -205,13 +205,13 @@
 .admonition--warn .admonition-title { color: #d97706; }
 .admonition p { margin: 6px 0; font-size: 14.5px; }
 
-/* Formula Block */
+/* Formula Block — sits directly on the dotted paper canvas */
 .formula-block {
   margin: 14px 0 18px;
-  padding: 14px 18px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   overflow-x: auto;
 }
 
